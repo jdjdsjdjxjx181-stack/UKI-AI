@@ -1,20 +1,24 @@
 # UKI AI
 
-UKI AI is an Android browser and AI companion built from the NOVA V2 codebase.
+UKI AI is a standalone Android browser and AI companion. Its first Android MVP is based on the user's NOVA V2 project, preserving the existing browser, Yuki assistant, settings and secure key-storage implementation while giving the app its own repository and application ID.
 
-## First version
-- Native Android app: Kotlin, Jetpack Compose, Material 3, Android WebView.
-- Yuki is the default assistant; her character profile is based on NOVA V2.
-- Multi-tab browser, navigation, history and bookmarks.
-- AI chat with provider API support inherited from NOVA V2.
-- Encrypted API-key storage with Android Keystore.
-- Customizable glass-style theme, accent, wallpaper and assistant profiles.
-- GitHub Actions builds a debug APK.
+## Included in MVP 0.1.0
+- Kotlin + Jetpack Compose + Material 3 Android application.
+- Android WebView browser with multi-tab navigation, address/search, history and bookmarks.
+- Yuki as the default assistant, using the character profile from NOVA V2.
+- Persistent chat history and support for multiple custom assistant profiles.
+- AI provider connections inherited from NOVA V2: Groq, DeepSeek and Google Gemini (editable model IDs).
+- API keys encrypted locally using Android Keystore (AES-GCM).
+- Appearance customization inherited from NOVA V2: dark/light mode, accent color, glass-like panels, panel opacity, corner radius, UI scale and wallpaper.
+- GitHub Actions workflow for unit tests and a debug APK artifact.
 
 ## Build
-Open this repository in Android Studio and run the app configuration, or use the Android APK workflow under Actions.
+Open the repository root in Android Studio. The GitHub Actions workflow also builds the debug APK on pushes to `main` and can be started manually from the Actions tab. The artifact is named `UKI AI-debug-apk`.
 
-The first version uses the NOVA V2 Android application as its foundation. Offline local-model integration is planned for the next milestone; this version does not claim offline inference yet.
+## Important MVP limitations
+- **Offline/local model inference is not implemented in this first commit.** Local model support (for example, connecting to Ollama on a reachable local network or bundling an on-device runtime) is the next development milestone.
+- The current chat/provider behavior is inherited from NOVA V2; verify provider model IDs against each provider's current catalog.
+- This is a debug build for testing, not a Play Store-signed release.
 
 ## Security
-Never commit API keys. Add provider keys locally in the app settings.
+Never commit API keys. Add keys locally through the app settings; they are encrypted on-device and are not stored in this repository.
